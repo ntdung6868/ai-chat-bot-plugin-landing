@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Chat Bot v1.2.0 — Plugin WordPress chatbot kết nối n8n</title>
+  <meta name="description" content="Chatbot AI đa kênh cho WordPress — kết nối n8n Webhook, gửi ảnh + PDF, hiển thị typing dots mượt mà. Tải về miễn phí.">
+  <meta property="og:title" content="AI Chat Bot v1.2.0 — Plugin WordPress chatbot kết nối n8n">
+  <meta property="og:description" content="Chatbot AI đa kênh cho WordPress — kết nối n8n Webhook, gửi ảnh + PDF, hiển thị typing dots mượt mà.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E🤖%3C/text%3E%3C/svg%3E">
+  <style>
+    *,*::before,*::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #1f2937;
+      background: #f8fafc;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #6366f1; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
+      color: #fff;
+      padding: 64px 20px 80px;
+      text-align: center;
+    }
+    .hero-icon { font-size: 72px; line-height: 1; margin-bottom: 16px; display: block; }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(8px);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .hero .tagline {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      max-width: 640px;
+      margin: 0 auto 32px;
+      opacity: 0.95;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: transform 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+      text-decoration: none !important;
+    }
+    .btn-primary {
+      background: #fff;
+      color: #6366f1;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.6);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+
+    /* SECTIONS */
+    main { max-width: 960px; margin: 0 auto; padding: 64px 20px; }
+    section { margin-bottom: 64px; }
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin: 0 0 24px;
+      letter-spacing: -0.01em;
+    }
+
+    /* FEATURES */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .feature {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .feature:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(99,102,241,0.12);
+      border-color: #c7d2fe;
+    }
+    .feature .icon { font-size: 28px; line-height: 1; margin-bottom: 8px; display: block; }
+    .feature h3 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; }
+    .feature p { margin: 0; color: #4b5563; font-size: 0.92rem; }
+
+    /* INSTALL STEPS */
+    .steps { counter-reset: step; padding: 0; list-style: none; }
+    .steps li {
+      counter-increment: step;
+      background: #fff;
+      padding: 18px 18px 18px 64px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      position: relative;
+      border: 1px solid #e5e7eb;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #6366f1, #06b6d4);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* REQ BOX */
+    .req-box {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 20px 24px;
+      max-width: 480px;
+    }
+    .req-box ul { margin: 8px 0 0; padding-left: 20px; }
+    .req-box li { margin-bottom: 4px; }
+    .req-box code {
+      background: #eef2ff;
+      color: #4338ca;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #1f2937;
+      color: #9ca3af;
+      padding: 32px 20px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    footer a { color: #c7d2fe; }
+    footer .ver { margin-top: 8px; opacity: 0.7; font-size: 0.8rem; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 48px 16px 64px; }
+      main { padding: 48px 16px; }
+      section { margin-bottom: 48px; }
+      .btn { padding: 12px 22px; font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <span class="hero-icon" role="img" aria-label="robot">🤖</span>
+    <span class="badge">v1.2.0 — Stable</span>
+    <h1>AI Chat Bot</h1>
+    <p class="tagline">Chatbot AI đa kênh cho WordPress — kết nối n8n, gửi ảnh + PDF, hiển thị typing dots mượt mà.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="downloads/ai-chat-bot-v2.zip" download>⬇ Tải plugin v1.2.0 (.zip)</a>
+      <a class="btn btn-outline" href="https://github.com/ntdung6868/plugin-chatbotAI" target="_blank" rel="noopener">Xem trên GitHub</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="features">
+      <h2>Tính năng nổi bật</h2>
+      <div class="features">
+        <div class="feature">
+          <span class="icon">💬</span>
+          <h3>Chatbot floating bubble</h3>
+          <p>Bong bóng chat ở góc phải dưới, không chiếm chỗ trên trang.</p>
+        </div>
+        <div class="feature">
+          <span class="icon">🔌</span>
+          <h3>Kết nối n8n Webhook</h3>
+          <p>Tự cấu hình URL webhook, dễ tích hợp với mọi flow tự động hoá.</p>
+        </div>
+        <div class="feature">
+          <span class="icon">📎</span>
+          <h3>Đính kèm ảnh + PDF</h3>
+          <p>Cho khách gửi file trực tiếp qua khung chat, lưu vào n8n.</p>
+        </div>
+        <div class="feature">
+          <span class="icon">⚡</span>
+          <h3>Typing dots mượt</h3>
+          <p>Hiệu ứng "đang gõ…" để khách biết bot đang xử lý, không bị bỏ.</p>
+        </div>
+        <div class="feature">
+          <span class="icon">🔄</span>
+          <h3>Auto-update từ GitHub</h3>
+          <p>Có bản mới trên GitHub Releases, WordPress tự gợi ý cập nhật.</p>
+        </div>
+        <div class="feature">
+          <span class="icon">🎨</span>
+          <h3>Gọn nhẹ</h3>
+          <p>Không nặng site, không kéo theo thư viện ngoài, không quảng cáo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>Hướng dẫn cài đặt</h2>
+      <ol class="steps">
+        <li>Tải file <code>.zip</code> ở nút <strong>Tải plugin v1.2.0</strong> phía trên.</li>
+        <li>Vào WP Admin → <strong>Plugins → Add New → Upload Plugin</strong> → chọn file zip → bấm <strong>Install Now</strong>.</li>
+        <li>Bấm <strong>Activate</strong> để kích hoạt plugin "AI Chat Bot".</li>
+        <li>Vào <strong>Settings → AI Chat Bot</strong>, dán URL n8n Webhook → <strong>Save Changes</strong>.</li>
+      </ol>
+    </section>
+
+    <section id="requirements">
+      <h2>Yêu cầu hệ thống</h2>
+      <div class="req-box">
+        <strong>Plugin chạy được trên:</strong>
+        <ul>
+          <li>WordPress phiên bản <code>≥ 5.0</code></li>
+          <li>PHP phiên bản <code>≥ 7.4</code></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>Made by <a href="https://github.com/ntdung6868" target="_blank" rel="noopener">Nguyễn Trí Dũng</a> · 2026</div>
+    <div class="ver">AI Chat Bot v1.2.0</div>
+  </footer>
+
+</body>
+</html>
