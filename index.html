@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Chat Bot v1.2.0 — Plugin WordPress chatbot kết nối n8n</title>
+  <title>AI Chat Bot — Plugin WordPress chatbot kết nối n8n</title>
   <meta name="description" content="Chatbot AI đa kênh cho WordPress — kết nối n8n Webhook, gửi ảnh + PDF, hiển thị typing dots mượt mà. Tải về miễn phí.">
-  <meta property="og:title" content="AI Chat Bot v1.2.0 — Plugin WordPress chatbot kết nối n8n">
+  <meta property="og:title" content="AI Chat Bot — Plugin WordPress chatbot kết nối n8n">
   <meta property="og:description" content="Chatbot AI đa kênh cho WordPress — kết nối n8n Webhook, gửi ảnh + PDF, hiển thị typing dots mượt mà.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E🤖%3C/text%3E%3C/svg%3E">
@@ -183,11 +183,11 @@
 
   <header class="hero">
     <span class="hero-icon" role="img" aria-label="robot">🤖</span>
-    <span class="badge">v1.2.0 — Stable</span>
+    <span class="badge" id="version-badge">đang tải…</span>
     <h1>AI Chat Bot</h1>
     <p class="tagline">Chatbot AI đa kênh cho WordPress — kết nối n8n, gửi ảnh + PDF, hiển thị typing dots mượt mà.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="downloads/ai-chat-bot-v2.zip" download>⬇ Tải plugin v1.2.0 (.zip)</a>
+      <a class="btn btn-primary" id="download-btn" href="https://github.com/ntdung6868/plugin-chatbotAI/releases/latest" target="_blank" rel="noopener">⬇ Tải plugin (.zip)</a>
       <a class="btn btn-outline" href="https://github.com/ntdung6868/plugin-chatbotAI" target="_blank" rel="noopener">Xem trên GitHub</a>
     </div>
   </header>
@@ -210,7 +210,12 @@
         <div class="feature">
           <span class="icon">📎</span>
           <h3>Đính kèm ảnh + PDF</h3>
-          <p>Cho khách gửi file trực tiếp qua khung chat, lưu vào n8n.</p>
+          <p>Cho khách gửi file trực tiếp qua khung chat (≤8 MB), lưu vào n8n.</p>
+        </div>
+        <div class="feature">
+          <span class="icon">🎚️</span>
+          <h3>Bật/tắt &amp; chọn loại file</h3>
+          <p>Tuỳ biến: tắt hẳn nút đính kèm, chỉ cho ảnh, chỉ cho PDF, hoặc cả hai.</p>
         </div>
         <div class="feature">
           <span class="icon">⚡</span>
@@ -233,7 +238,7 @@
     <section id="install">
       <h2>Hướng dẫn cài đặt</h2>
       <ol class="steps">
-        <li>Tải file <code>.zip</code> ở nút <strong>Tải plugin v1.2.0</strong> phía trên.</li>
+        <li>Tải file <code>.zip</code> ở nút <strong>Tải plugin</strong> phía trên.</li>
         <li>Vào WP Admin → <strong>Plugins → Add New → Upload Plugin</strong> → chọn file zip → bấm <strong>Install Now</strong>.</li>
         <li>Bấm <strong>Activate</strong> để kích hoạt plugin "AI Chat Bot".</li>
         <li>Vào <strong>Settings → AI Chat Bot</strong>, dán URL n8n Webhook → <strong>Save Changes</strong>.</li>
@@ -255,8 +260,44 @@
 
   <footer>
     <div>Made by <a href="https://github.com/ntdung6868" target="_blank" rel="noopener">Nguyễn Trí Dũng</a> · 2026</div>
-    <div class="ver">AI Chat Bot v1.2.0</div>
+    <div class="ver" id="footer-version">AI Chat Bot</div>
   </footer>
 
+  <script>
+    (function () {
+      var REPO = 'ntdung6868/plugin-chatbotAI';
+      var versionBadge = document.getElementById('version-badge');
+      var footerVersion = document.getElementById('footer-version');
+      var downloadBtn = document.getElementById('download-btn');
+
+      fetch('https://api.github.com/repos/' + REPO + '/releases/latest', {
+        headers: { Accept: 'application/vnd.github.v3+json' }
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          var tag = data.tag_name || '';
+          if (tag) {
+            versionBadge.textContent = tag + ' — Stable';
+            footerVersion.textContent = 'AI Chat Bot ' + tag;
+            downloadBtn.textContent = '⬇ Tải plugin ' + tag + ' (.zip)';
+          }
+
+          var zipAsset = (data.assets || []).find(function (a) {
+            return a.name && a.name.toLowerCase().endsWith('.zip');
+          });
+          if (zipAsset && zipAsset.browser_download_url) {
+            downloadBtn.href = zipAsset.browser_download_url;
+            downloadBtn.removeAttribute('target');
+            downloadBtn.setAttribute('download', zipAsset.name);
+          }
+        })
+        .catch(function () {
+          versionBadge.textContent = 'Stable';
+        });
+    })();
+  </script>
 </body>
 </html>

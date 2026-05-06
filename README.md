@@ -1,34 +1,31 @@
 # AI Chat Bot — Landing Page
 
-Trang giới thiệu plugin WordPress **AI Chat Bot v1.2.0** + nút tải về `.zip`. Dùng cho header `Plugin URI` (nút "Ghé thăm trang web của plugin" trong WP Admin).
+Trang giới thiệu plugin WordPress **AI Chat Bot** + nút tải `.zip` từ GitHub Release latest. Dùng cho header `Plugin URI` (nút "Xem chi tiết" trong WP Admin).
+
+Live: https://ai-chat-bot-plugin.vercel.app
 
 ## Files
 
-- `index.html` — single-page vanilla HTML+CSS, không framework.
-- `vercel.json` — config static deploy, force download cho `/downloads/*`.
-- `downloads/ai-chat-bot-v2.zip` — plugin v1.2.0 đã đóng gói chuẩn WordPress.
+- `index.html` — single-page vanilla HTML+CSS, không framework. Tự fetch GitHub API để hiển thị version mới nhất + set link download.
+- `vercel.json` — config static deploy.
+
+## Cập nhật phiên bản
+
+Không cần đụng vào landing này. Cứ tạo Release mới ở repo plugin (`ntdung6868/plugin-chatbotAI`) — JS sẽ tự lấy `tag_name` và `browser_download_url` của asset zip mới nhất.
 
 ## Run local
-
-Mở thẳng `index.html` bằng browser, hoặc:
 
 ```bash
 python3 -m http.server 8080
 # rồi vào http://localhost:8080
 ```
 
-## Deploy Vercel
+## Deploy
+
+Auto-deploy mỗi khi push lên repo này (đã link với Vercel project `ai-chat-bot-plugin`).
+
+Manual deploy (nếu cần):
 
 ```bash
-cd landing-page
 vercel --prod --yes
 ```
-
-Vercel sẽ trỏ alias chính dạng `https://<project-name>.vercel.app`.
-
-## Cập nhật phiên bản plugin
-
-Khi có bản mới:
-1. Build zip mới → ghi đè `downloads/ai-chat-bot-v2.zip` (giữ nguyên tên).
-2. Sửa version trong `index.html` (search `v1.2.0`).
-3. `vercel --prod --yes` để re-deploy.
